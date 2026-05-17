@@ -97,9 +97,9 @@
 
 
 В задании использованы манифесты:  
-[deployment](deployment.yaml)
-[service](service.yaml)
-[nginx-nodeport-service](nginx-nodeport-service.yaml)
+[deployment](deployment.yaml)  
+[service](service.yaml)  
+[nginx-nodeport-service](nginx-nodeport-service.yaml)  
 
 
 ### **Что сдать на проверку**
@@ -118,20 +118,84 @@
 1. **Развернуть два Deployment**:
    - `frontend` (образ `nginx`).
    - `backend` (образ `wbitt/network-multitool`).
+
+#
+Создадим файлы frontend-deployment.yaml и backend-deployment.yaml
+
+
 2. **Создать Service** для каждого приложения.
+
+#
+Создадим файлы frontend-service.yaml и backend-service.yaml
+
+
 3. **Включить Ingress-контроллер**:
 ```bash
  microk8s enable ingress
    ```
+#
+
+<img src = "img/2-3.png" width = 60%>
+
 4. **Создать Ingress**, который:
    - Открывает `frontend` по пути `/`.
    - Открывает `backend` по пути `/api`.
+
+#
+Создадим файл ingress.yaml.
+Применим все манифесты.
+```
+kubectl apply -f frontend-deployment.yaml
+kubectl apply -f backend-deployment.yaml
+kubectl apply -f frontend-service.yaml
+kubectl apply -f backend-service.yaml
+kubectl apply -f ingress.yaml
+```
+<img src = "img/2-4.png" width = 60%>
+
 5. **Проверить доступность**:
 ```bash
  curl <host>/
  curl <host>/api
    ```
  или через браузер.
+
+ #
+ <img src = "img/2-5.png" width = 60%>
+
+
+
+
+В задании использованы манифесты:    
+[backend-deployment](backend-deployment.yaml)  
+[backend-service](backend-service.yaml)  
+[frontend-service](frontend-service.yaml)  
+[frontend-deployment](frontend-deployment.yaml)  
+[ingress](ingress.yaml)   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### **Что сдать на проверку**
 - Манифесты:

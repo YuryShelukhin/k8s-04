@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+          command:
+            - /bin/sh
+            - -c
+            - |
+              echo '<html><body><h1>Backend API Response</h1></body></html>' > /usr/share/nginx/html/api.html
+              echo 'server { listen 80; location / { return 200 "Backend: OK"; add_header Content-Type text/plain; } location = /api { return 200 "API Response"; add_header Content-Type text/plain; } }' > /etc/nginx/conf.d/default.conf
+              nginx -g 'daemon off;'
